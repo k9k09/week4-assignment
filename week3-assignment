@@ -1,0 +1,30 @@
+# File Handling & Exception Handling Assignment
+
+def file_read_write():
+    try:
+        # Ask user for the filename to read
+        filename = input("Enter the filename to read: ")
+
+        # Open file for reading
+        with open(filename, "r") as infile:
+            content = infile.read()
+
+        # Modify the content (example: convert to uppercase)
+        modified_content = content.upper()
+
+        # Write the modified content to a new file
+        with open("modified_" + filename, "w") as outfile:
+            outfile.write(modified_content)
+
+        print(f"Modified content written successfully to modified_{filename}")
+
+    except FileNotFoundError:
+        print("⚠️ Error: The file does not exist. Please check the filename.")
+    except PermissionError:
+        print("⚠️ Error: You don’t have permission to read this file.")
+    except Exception as e:
+        print(f"⚠️ An unexpected error occurred: {e}")
+
+
+# Run the program
+file_read_write()
